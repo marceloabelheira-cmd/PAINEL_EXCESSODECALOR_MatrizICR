@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Painel Situacional Excesso de Calor RJ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -455,6 +456,12 @@ body:not(.modo-teste) .so-teste{display:none!important}
 .gi-note{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;background:var(--panel2);display:grid;gap:4px}
 .gi-note b{font:600 17px var(--f-display)}.gi-note p{margin:0;color:var(--muted);font-size:14px}
 .gi-tag{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.tabs a.tab-ext{margin-left:auto;align-self:center;white-space:nowrap;flex:none;text-decoration:none;font:700 14px var(--f-display);letter-spacing:.04em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 12px;margin-bottom:4px}
+.tabs a.tab-ext:hover{background:var(--accent-soft)}
+.tabs a.tab-ext:focus-visible,.link-inmet a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.link-inmet{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.link-inmet>div{min-width:0;flex:1 1 320px}.link-inmet h2{margin:0 0 4px}.link-inmet p{margin:0;color:var(--muted);font-size:14px;max-width:70ch}
+.link-inmet a.primary{display:inline-block;text-decoration:none;background:var(--orange);color:#fff;font:700 15px var(--f-display);letter-spacing:.05em;text-transform:uppercase;padding:9px 16px;border-radius:8px}
 .chip.mix{background:linear-gradient(90deg,var(--g1) 50%,var(--g2) 50%);color:#fff}
 </style>
 
@@ -502,6 +509,7 @@ body:not(.modo-teste) .so-teste{display:none!important}
     <button type="button" role="tab" id="tCal" aria-selected="false">Calendário Situacional</button>
     <button type="button" role="tab" id="tRef" aria-selected="false">Referências</button>
     <button type="button" role="tab" id="tForm" class="pub-hide" aria-selected="false">Registrar ocorrência</button>
+    <a class="tab-ext" href="https://marceloabelheira-cmd.github.io/PAINEL_temperatura.max_umidade.min_INMET_RJ/" target="_blank" rel="noopener" title="Abre o Painel Diário de Extremos de Temperatura e Umidade em nova aba">Temperatura e Umidade · INMET ↗</a>
   </nav>
 
   <div id="vwPainel" style="display:grid;gap:14px">
@@ -608,6 +616,11 @@ body:not(.modo-teste) .so-teste{display:none!important}
   <div class="caltip" id="calTip" role="tooltip" hidden></div>
 
   <div id="vwRef" class="refgrid" hidden>
+    <section class="panel link-inmet">
+      <div><h2>Painel Diário de Extremos de Temperatura e Umidade</h2>
+      <p>Temperatura máxima acima de 35 °C e umidade mínima abaixo de 30% nas estações automáticas do INMET no estado do RJ. Use para conferir os dias de calor antes de registrar o impacto aqui.</p></div>
+      <a class="primary" href="https://marceloabelheira-cmd.github.io/PAINEL_temperatura.max_umidade.min_INMET_RJ/" target="_blank" rel="noopener">Abrir o painel do INMET ↗</a>
+    </section>
     <section class="panel" style="display:grid;gap:10px">
       <div class="panel-h" style="margin:0"><div><h2>Níveis de resposta ao excesso de calor</h2><span class="lbl">Combinação entre EHF e Tmax e percentis do IMEC-RJ</span></div></div>
       <div class="ref-scroll" id="refNiveis"></div>
@@ -1193,3 +1206,5 @@ render();
 lerPlanilha(false);
 setInterval(()=>{if(!document.hidden)lerPlanilha(false)},60000);
 </script>
+
+</body></html>
