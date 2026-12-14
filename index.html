@@ -1,5 +1,20 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Painel Situacional Excesso de Calor RJ</title>
+<!doctype html><html><head><meta charset=utf8><title>PAINEL SITUACIONAL · EXCESSO DE CALOR</title>
+<meta name="description" content="SEDEC-RJ · Matriz ICR de Excesso de Calor: grau de impacto por município, nível de calor e calendário situacional. Versão em teste, com dados fictícios.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="SEDEC-RJ · Defesa Civil do Estado do Rio de Janeiro">
+<meta property="og:title" content="PAINEL SITUACIONAL · EXCESSO DE CALOR">
+<meta property="og:description" content="SEDEC-RJ · Matriz ICR de Excesso de Calor: grau de impacto por município, nível de calor e calendário situacional. Versão em teste, com dados fictícios.">
+<meta property="og:url" content="https://marceloabelheira-cmd.github.io/PAINEL_EXCESSODECALOR_MatrizICR/">
+<meta property="og:image" content="https://marceloabelheira-cmd.github.io/PAINEL_EXCESSODECALOR_MatrizICR/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PAINEL SITUACIONAL · EXCESSO DE CALOR">
+<meta name="twitter:description" content="SEDEC-RJ · Matriz ICR de Excesso de Calor: grau de impacto por município, nível de calor e calendário situacional. Versão em teste, com dados fictícios.">
+<meta name="twitter:image" content="https://marceloabelheira-cmd.github.io/PAINEL_EXCESSODECALOR_MatrizICR/preview.jpg">
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -462,6 +477,25 @@ body:not(.modo-teste) .so-teste{display:none!important}
 .link-inmet{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
 .link-inmet>div{min-width:0;flex:1 1 320px}.link-inmet h2{margin:0 0 4px}.link-inmet p{margin:0;color:var(--muted);font-size:14px;max-width:70ch}
 .link-inmet a.primary{display:inline-block;text-decoration:none;background:var(--orange);color:#fff;font:700 15px var(--f-display);letter-spacing:.05em;text-transform:uppercase;padding:9px 16px;border-radius:8px}
+.cal-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.cal-nav{display:flex;align-items:center;gap:8px}
+.cal-nav b{font:700 20px var(--f-display);min-width:9.5em;text-align:center;font-variant-numeric:tabular-nums}
+.cal-nav .xbtn{min-width:40px;min-height:40px}
+.cal-grid.ano{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.cal-grid.ano .calm header{padding:8px 12px}.cal-grid.ano .calm header h3{font-size:15px}.cal-grid.ano .calm header span{font-size:11px}
+.cal-grid.ano .calw{padding:4px 8px 0;font-size:10px}
+.cal-grid.ano .cald{gap:3px;padding:6px 8px 10px}
+.cal-grid.ano .cd{min-height:0;aspect-ratio:1;padding:0;border-radius:5px;display:grid;place-items:center}
+.cal-grid.ano .cd b{font-size:12px;font-weight:600}
+.cal-grid.ano .calm.vazio{opacity:.85}
+.cal-grid.tri{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.cal-grid.mes{grid-template-columns:minmax(0,1fr);max-width:980px}
+.cal-grid.mes .cd{aspect-ratio:auto;min-height:96px;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;text-align:left;padding:6px 7px}
+.cal-grid.mes .cd .mc{display:none}
+.cal-grid.ano .calm header{display:grid;gap:1px;justify-content:start}
+.cal-grid.mes .cd .mn{display:grid;gap:1px;width:100%}
+.cal-grid.mes .cd .mn i{font:500 11.5px/1.2 var(--f-body);font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:600px){.cal-grid.mes .cd{min-height:60px;padding:4px}.cal-grid.mes .cd .mn{display:none}.cal-grid.mes .cd .mc{display:block;font-size:9px}.cal-nav b{min-width:0;font-size:17px}}
 .chip.mix{background:linear-gradient(90deg,var(--g1) 50%,var(--g2) 50%);color:#fff}
 </style>
 
@@ -509,7 +543,7 @@ body:not(.modo-teste) .so-teste{display:none!important}
     <button type="button" role="tab" id="tCal" aria-selected="false">Calendário Situacional</button>
     <button type="button" role="tab" id="tRef" aria-selected="false">Referências</button>
     <button type="button" role="tab" id="tForm" class="pub-hide" aria-selected="false">Registrar ocorrência</button>
-    <a class="tab-ext" href="https://marceloabelheira-cmd.github.io/PAINEL_temperatura.max_umidade.min_INMET_RJ/" target="_blank" rel="noopener" title="Abre o Painel Diário de Extremos de Temperatura e Umidade em nova aba">Temperatura e Umidade · INMET ↗</a>
+    <a class="tab-ext" href="https://marceloabelheira-cmd.github.io/PAINEL_temperatura.max_umidade.min_INMET_RJ/" target="_blank" rel="noopener" title="Abre o Painel Diário de Extremos de Temperatura e Umidade em nova aba">Tmax e Umin - INMET &amp; EHF - SES-RJ ↗</a>
   </nav>
 
   <div id="vwPainel" style="display:grid;gap:14px">
@@ -610,8 +644,21 @@ body:not(.modo-teste) .so-teste{display:none!important}
         <span><i style="background:var(--g3)"></i>Grau 3</span>
       </div>
     </section>
-    <div class="cal-grid" id="calGrid"></div>
-    <p class="foot" style="text-align:left;margin:0">A cor do dia segue o maior grau entre os municípios. O número abaixo do dia é a quantidade de municípios com registro. Aparecem os meses com registro e o mês atual. Clique no dia para abrir o painel daquele dia.</p>
+    <div class="cal-ctl">
+      <div class="seg" role="group" aria-label="Período do calendário">
+        <button type="button" id="cvAno" data-v="ano" aria-pressed="true">Ano</button>
+        <button type="button" id="cvTri" data-v="tri" aria-pressed="false">Trimestre</button>
+        <button type="button" id="cvMes" data-v="mes" aria-pressed="false">Mês</button>
+      </div>
+      <div class="cal-nav">
+        <button type="button" class="xbtn" id="cvAnt" aria-label="Período anterior">‹</button>
+        <b id="cvRot">—</b>
+        <button type="button" class="xbtn" id="cvPro" aria-label="Próximo período">›</button>
+        <button type="button" class="xbtn" id="cvHoje">Hoje</button>
+      </div>
+    </div>
+    <div class="cal-grid ano" id="calGrid"></div>
+    <p class="foot" style="text-align:left;margin:0">A cor do dia segue o maior grau entre os municípios. No trimestre aparece também a quantidade de municípios, e no mês os nomes deles. Todos os meses do período aparecem, mesmo sem registro. Clique no dia para abrir o painel daquele dia.</p>
   </div>
   <div class="caltip" id="calTip" role="tooltip" hidden></div>
 
@@ -619,7 +666,7 @@ body:not(.modo-teste) .so-teste{display:none!important}
     <section class="panel link-inmet">
       <div><h2>Painel Diário de Extremos de Temperatura e Umidade</h2>
       <p>Temperatura máxima acima de 35 °C e umidade mínima abaixo de 30% nas estações automáticas do INMET no estado do RJ. Use para conferir os dias de calor antes de registrar o impacto aqui.</p></div>
-      <a class="primary" href="https://marceloabelheira-cmd.github.io/PAINEL_temperatura.max_umidade.min_INMET_RJ/" target="_blank" rel="noopener">Abrir o painel do INMET ↗</a>
+      <a class="primary" href="https://marceloabelheira-cmd.github.io/PAINEL_temperatura.max_umidade.min_INMET_RJ/" target="_blank" rel="noopener">Tmax e Umin - INMET &amp; EHF - SES-RJ ↗</a>
     </section>
     <section class="panel" style="display:grid;gap:10px">
       <div class="panel-h" style="margin:0"><div><h2>Níveis de resposta ao excesso de calor</h2><span class="lbl">Combinação entre EHF e Tmax e percentis do IMEC-RJ</span></div></div>
@@ -1139,14 +1186,24 @@ function resumoDias(){
   EV=keep;return S;
 }
 function rotuloDia(s){return `${s.ev}: ${s.g==="obs"?"com registro, abaixo do grau 1":GL[s.g]}; ${s.n} ${s.n>1?"municípios":"município"} (${s.list.map(o=>o.mun).join(", ")}). Abrir o painel deste dia`}
+let CAL_VIEW="ano",CAL_T=null;
+const MESC=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+function calInicio(){const k=dkey(EV),now=new Date();return k?Math.floor(k/10000)*12+Math.floor(k/100)%100-1:now.getFullYear()*12+now.getMonth()}
+function calNorm(t){return CAL_VIEW==="ano"?Math.floor(t/12)*12:t}
 function renderCal(){
   const grid=document.getElementById("calGrid");esconderCalTip();
   CAL_S=resumoDias();
+  if(CAL_T===null)CAL_T=calInicio();
   const now=new Date(),hk=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate(),cur=dkey(EV);
-  const mk=k=>Math.floor(k/10000)*12+Math.floor(k/100)%100-1;
-  const meses=[...new Set([...Object.keys(CAL_S).map(Number).map(mk),mk(hk)])].sort((a,b)=>b-a);
-  let h="";
-  meses.forEach(t=>{
+  const n=CAL_VIEW==="ano"?12:CAL_VIEW==="tri"?3:1;
+  const t0=CAL_VIEW==="ano"?Math.floor(CAL_T/12)*12:CAL_VIEW==="tri"?CAL_T-1:CAL_T;
+  const nomeM=t=>MESES[t%12].charAt(0)+MESES[t%12].slice(1).toLowerCase();
+  document.getElementById("cvRot").textContent=CAL_VIEW==="ano"?String(Math.floor(t0/12)):CAL_VIEW==="tri"
+    ?`${MESC[t0%12]}/${Math.floor(t0/12)} a ${MESC[(t0+2)%12]}/${Math.floor((t0+2)/12)}`:`${nomeM(t0)} de ${Math.floor(t0/12)}`;
+  ["Ano","Tri","Mes"].forEach(x=>{const b=document.getElementById("cv"+x);b.setAttribute("aria-pressed",b.dataset.v===CAL_VIEW)});
+  grid.className="cal-grid "+CAL_VIEW;
+  let h="",nPer=0;
+  for(let t=t0;t<t0+n;t++){
     const y=Math.floor(t/12),m=t%12,first=new Date(y,m,1).getDay(),dias=new Date(y,m+1,0).getDate();
     let cells="",nImp=0;
     for(let i=0;i<first;i++)cells+=`<span class="cd pad" aria-hidden="true"></span>`;
@@ -1154,17 +1211,27 @@ function renderCal(){
       const k=y*10000+(m+1)*100+d,s=CAL_S[k],cls=["cd"];
       if(k===hk)cls.push("hoje");if(k>hk)cls.push("fut");
       if(s){nImp++;cls.push(s.g);if(k===cur)cls.push("cur");
-        cells+=`<button type="button" class="${cls.join(" ")}" data-k="${k}" aria-label="${esc(rotuloDia(s))}"><b>${d}</b><small>${s.n}<span class="u"> mun.</span></small></button>`}
+        const extra=CAL_VIEW==="tri"?`<small>${s.n}<span class="u"> mun.</span></small>`
+          :CAL_VIEW==="mes"?`<small class="mc">${s.n} mun.</small><span class="mn">${s.list.slice(0,3).map(o=>`<i>${esc(o.mun)}</i>`).join("")}${s.list.length>3?`<i>+ ${s.list.length-3}</i>`:""}</span>`:"";
+        cells+=`<button type="button" class="${cls.join(" ")}" data-k="${k}" aria-label="${esc(rotuloDia(s))}"><b>${d}</b>${extra}</button>`}
       else cells+=`<span class="${cls.join(" ")} none"${k===hk?' title="Hoje"':""}><b>${d}</b></span>`;
     }
-    h+=`<section class="calm"><header><h3>${MESES[m]} ${y}</h3><span>${nImp?nImp+(nImp>1?" dias":" dia")+" com impacto":"sem impacto registrado"}</span></header>
-      <div class="calw" aria-hidden="true"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SAB</span></div>
+    nPer+=nImp;
+    h+=`<section class="calm${nImp?"":" vazio"}"><header><h3>${MESES[m]} ${y}</h3><span>${nImp?nImp+(nImp>1?" dias":" dia")+" com impacto":"sem impacto registrado"}</span></header>
+      <div class="calw" aria-hidden="true">${(CAL_VIEW==="ano"?["D","S","T","Q","Q","S","S"]:["DOM","SEG","TER","QUA","QUI","SEX","SAB"]).map(x=>`<span>${x}</span>`).join("")}</div>
       <div class="cald">${cells}</div></section>`;
-  });
+  }
   grid.innerHTML=h;
   const nd=Object.keys(CAL_S).length;
-  document.getElementById("calSub").textContent=`${nd} ${nd===1?"dia":"dias"} com impacto registrado${MODO_TESTE?" · DADOS DE TESTE":""}`;
+  document.getElementById("calSub").textContent=`${nPer} ${nPer===1?"dia":"dias"} com impacto no período · ${nd} no total${MODO_TESTE?" · DADOS DE TESTE":""}`;
 }
+(function(){
+  ["cvAno","cvTri","cvMes"].forEach(id=>document.getElementById(id).onclick=e=>{CAL_VIEW=e.currentTarget.dataset.v;CAL_T=calInicio();renderCal()});
+  const passo=()=>CAL_VIEW==="ano"?12:CAL_VIEW==="tri"?3:1;
+  document.getElementById("cvAnt").onclick=()=>{CAL_T-=passo();renderCal()};
+  document.getElementById("cvPro").onclick=()=>{CAL_T+=passo();renderCal()};
+  document.getElementById("cvHoje").onclick=()=>{const d=new Date();CAL_T=d.getFullYear()*12+d.getMonth();renderCal()};
+})();
 function tipCalHTML(s){const max=14;
   return `<div class="tt-h"><b>${esc(s.ev)}</b><span class="chip ${s.g}">${s.g==="obs"?"Abaixo do grau 1":GL[s.g]}</span></div>
   <ul>${s.list.slice(0,max).map(o=>`<li><i style="background:${col(o.g)}"></i><span>${esc(o.mun)}</span><em>${o.g==="obs"?"abaixo do grau 1":GL[o.g]}</em></li>`).join("")}</ul>
