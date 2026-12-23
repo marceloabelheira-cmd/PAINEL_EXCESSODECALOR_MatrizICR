@@ -1458,6 +1458,27 @@ async function enviarEditor(){
   if(r.giMud&&!FM[T_GRAU]){aviso("err","O formulário ainda não tem a pergunta do grau informado. Rode a função atualizarFormularios no Apps Script.");return}
   const pre=base+(base.includes("?")?"&":"?")+edParams(r,true).toString();
   const btn=document.getElementById("edEnv");btn.disabled=true;btn.textContent="Enviando…";
+  // 1º caminho: App da Web do Apps Script (grava direto na planilha e confirma)
+  const WEB=/^https:\/\/script\.google\.com\//.test(FM["__webapp__"]||"")?FM["__webapp__"]:"";
+  if(WEB){
+    const [y,m,d]=document.getElementById("edData").value.split("-");
+    const corto=[0,4];
+    const dados={ev:`${d}/${m}/${y}`,mun:ED.mun,fonte:r.fontes.concat(r.outra?[r.outra]:[]).join(", "),det:r.det,
+      crits:r.mud.map(x=>CRITS[x.c].tipo==="pct"?{c:x.c,lv:nivelPct(+x.v),v:String(+x.v)}:{c:x.c,lv:x.v,v:corto.includes(x.c)&&x.v>0?CRITS[x.c].op[x.v-1]:""})};
+    if(r.giMud)dados.gi=r.giN||"";
+    let res=null;
+    try{const rr=await fetch(WEB,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(dados)});res=await rr.json()}catch(e){res=null}
+    if(res&&res.ok){
+      const mun=ED.mun,ev=ED.ev;ED=null;EV=ev;SEL=mun;DRILL=null;showTab("painel");render();
+      document.getElementById("evTitle").scrollIntoView({behavior:"smooth",block:"start"});
+      aviso("",`Gravado na planilha: ${esc(mun)}, dia ${esc(ev)}. Atualizando o painel…`);
+      let t=0;for(const sg of [2,6,12,25,45]){await new Promise(ok=>setTimeout(ok,(sg-t)*1000));t=sg;
+        try{await lerPlanilha(true)}catch(e){}
+        if(edConfere(r,ev,mun)){if(EV!==ev){EV=ev;SEL=mun;render()}aviso("ok",`✓ ${esc(mun)} atualizado no painel (dia ${esc(ev)}).`,8);return}}
+      aviso("ok",`✓ ${esc(mun)} foi gravado na planilha. O painel pode levar mais um minuto para mostrar; clique em Atualizar se precisar.`,12);return}
+    if(res&&!res.ok){btn.disabled=false;btn.textContent="Enviar";aviso("err","A planilha recusou o registro: "+esc(res.erro||"erro desconhecido"));return}
+    // sem resposta do App da Web: tenta pelo formulário
+  }
   try{await fetch(base.replace(/\/viewform.*$/,"/formResponse"),{method:"POST",mode:"no-cors",body:edParams(r,false)})}
   catch(e){btn.disabled=false;btn.textContent="Enviar";
     aviso("err",`Esta página não consegue enviar direto ao Google. Isso acontece aqui no Claude; no endereço do GitHub o envio funciona. <a href="${esc(pre)}" target="_blank" rel="noopener">Abrir o formulário já preenchido ›</a>`);return}
