@@ -481,14 +481,17 @@ body:not(.modo-teste) .so-teste{display:none!important}
 .cal-nav{display:flex;align-items:center;gap:8px}
 .cal-nav b{font:700 20px var(--f-display);min-width:9.5em;text-align:center;font-variant-numeric:tabular-nums}
 .cal-nav .xbtn{min-width:40px;min-height:40px}
-.cal-grid.ano{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.cal-grid.ano{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1000px){.cal-grid.ano,.cal-grid.quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cal-grid.ano,.cal-grid.quad{grid-template-columns:minmax(0,1fr)}}
 .cal-grid.ano .calm header{padding:8px 12px}.cal-grid.ano .calm header h3{font-size:15px}.cal-grid.ano .calm header span{font-size:11px}
 .cal-grid.ano .calw{padding:4px 8px 0;font-size:10px}
 .cal-grid.ano .cald{gap:3px;padding:6px 8px 10px}
 .cal-grid.ano .cd{min-height:0;aspect-ratio:1;padding:0;border-radius:5px;display:grid;place-items:center}
 .cal-grid.ano .cd b{font-size:12px;font-weight:600}
 .cal-grid.ano .calm.vazio{opacity:.85}
-.cal-grid.tri{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+@media (min-width:1001px){.cal-grid.quad{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cal-grid.quad .cd small{font-size:9px}
 .cal-grid.mes{grid-template-columns:minmax(0,1fr);max-width:980px}
 .cal-grid.mes .cd{aspect-ratio:auto;min-height:96px;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;text-align:left;padding:6px 7px}
 .cal-grid.mes .cd .mc{display:none}
@@ -496,6 +499,43 @@ body:not(.modo-teste) .so-teste{display:none!important}
 .cal-grid.mes .cd .mn{display:grid;gap:1px;width:100%}
 .cal-grid.mes .cd .mn i{font:500 11.5px/1.2 var(--f-body);font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:600px){.cal-grid.mes .cd{min-height:60px;padding:4px}.cal-grid.mes .cd .mn{display:none}.cal-grid.mes .cd .mc{display:block;font-size:9px}.cal-nav b{min-width:0;font-size:17px}}
+.upd{cursor:pointer;font:inherit}
+button.upd{border:0}
+.edbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--navy);color:#fff;border-radius:10px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;box-shadow:0 6px 18px rgba(10,20,50,.18)}
+.edbar small{display:block;font:600 11.5px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:#ffb58f}
+.edbar b{font:700 22px/1.1 var(--f-display)}
+.edbar .ev{color:#c9d2ea;font-size:14px;margin-left:6px}
+.edbar .acts{display:flex;gap:8px;flex-wrap:wrap}
+.edbar button{border-radius:8px;padding:8px 14px;font:700 14px var(--f-display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;min-height:40px}
+.edbar .env{background:var(--orange);color:#fff;border:0}
+.edbar .env:disabled{opacity:.5;cursor:not-allowed}
+.edbar .canc{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.edid{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}
+.edid label{display:grid;gap:3px;font:600 12px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.edid select,.edid input[type=date],.edid input[type=text],.edpct input{font:500 16px var(--f-body);color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.edfo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px}
+.edcrits{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px}
+.edc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);display:grid;gap:6px;align-content:start}
+.edc.mud{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.edc h3{margin:0;font:700 16px var(--f-display);display:flex;justify-content:space-between;gap:8px}
+.edtag{font:600 12px var(--f-display);color:var(--orange);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.edop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start;padding:6px 8px;border-radius:6px;border-left:5px solid var(--line);background:var(--panel2);cursor:pointer;font-size:13.5px;line-height:1.35}
+.edop b{font-weight:600}
+.edop input{margin-top:2px}
+.edop.lvop1{border-left-color:#ffc000}.edop.lvop2{border-left-color:#ff0000}.edop.lvop3{border-left-color:#7030a0}
+.edop:has(input:checked){outline:2px solid var(--accent);outline-offset:-1px}
+.edpct{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}.edpct input{width:90px}
+.edgi .edgis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.edgiop{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font:600 14px var(--f-display);letter-spacing:.03em;text-transform:uppercase}
+.edgiop i{width:30px;height:14px;border-radius:3px;flex:none;background:var(--g0);border:1px solid var(--line)}
+.edgiop.g1 i{background:var(--g1);border-color:var(--g1)}.edgiop.g2 i{background:var(--g2);border-color:var(--g2)}.edgiop.g3 i{background:var(--g3);border-color:var(--g3)}
+.edgiop:has(input:checked){outline:2px solid var(--accent);outline-offset:-1px}
+.eddet{font:400 15px/1.4 var(--f-body);color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-height:64px;resize:vertical;width:100%}
+.edres{font-size:14px;display:grid;gap:8px}.edres ul{margin:4px 0 0;padding-left:18px}
+.edprev{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.edprev small{color:var(--muted)}
+.edmsg{padding:10px 12px;border-radius:8px;font-size:14px;background:var(--panel2);border:1px solid var(--line)}
+.edmsg.ok{border-color:#2e9e4f}.edmsg.err{border-color:#c0392b}.edmsg a{color:var(--accent);font-weight:600}
+.edc:focus-within,.edgiop:focus-within{outline:2px solid var(--accent)}
 .chip.mix{background:linear-gradient(90deg,var(--g1) 50%,var(--g2) 50%);color:#fff}
 </style>
 
@@ -646,8 +686,8 @@ body:not(.modo-teste) .so-teste{display:none!important}
     </section>
     <div class="cal-ctl">
       <div class="seg" role="group" aria-label="Período do calendário">
-        <button type="button" id="cvAno" data-v="ano" aria-pressed="true">Ano</button>
-        <button type="button" id="cvTri" data-v="tri" aria-pressed="false">Trimestre</button>
+        <button type="button" id="cvAno" data-v="ano" aria-pressed="false">Ano</button>
+        <button type="button" id="cvTri" data-v="quad" aria-pressed="true">Quadrimestre</button>
         <button type="button" id="cvMes" data-v="mes" aria-pressed="false">Mês</button>
       </div>
       <div class="cal-nav">
@@ -658,7 +698,7 @@ body:not(.modo-teste) .so-teste{display:none!important}
       </div>
     </div>
     <div class="cal-grid ano" id="calGrid"></div>
-    <p class="foot" style="text-align:left;margin:0">A cor do dia segue o maior grau entre os municípios. No trimestre aparece também a quantidade de municípios, e no mês os nomes deles. Todos os meses do período aparecem, mesmo sem registro. Clique no dia para abrir o painel daquele dia.</p>
+    <p class="foot" style="text-align:left;margin:0">A cor do dia segue o maior grau entre os municípios. No quadrimestre aparece também a quantidade de municípios, e no mês os nomes deles. Todos os meses do período aparecem, mesmo sem registro. Clique no dia para abrir o painel daquele dia.</p>
   </div>
   <div class="caltip" id="calTip" role="tooltip" hidden></div>
 
@@ -697,22 +737,24 @@ body:not(.modo-teste) .so-teste{display:none!important}
     </div>
   </div>
 
+  <div id="vwEdit" class="axr-wrap pub-hide" hidden></div>
   <div id="vwForm" class="formgrid" hidden>
     <section class="panel" style="display:grid;gap:12px">
       <div class="panel-h" style="margin:0"><h2>Registrar ocorrência</h2><span class="lbl">Google Forms + Google Sheets</span></div>
       <p style="margin:0">Cada envio do formulário vira uma linha por critério na aba <b>Registros</b> da planilha. O painel lê a planilha a cada minuto e recalcula o grau e o ranking.</p>
       <div class="links">
-        <a class="primary" id="lnkForm" href="#" target="_blank" rel="noopener">Abrir formulário</a>
+        <button type="button" class="primary" id="btnNovoReg">Novo registro no painel</button>
+        <a class="sec" id="lnkForm" href="#" target="_blank" rel="noopener">Abrir formulário do Google</a>
         <a class="primary" id="lnkNR" href="#" target="_blank" rel="noopener">Registrar mudança do nível de calor</a>
         <a class="sec" id="lnkSheet" href="#" target="_blank" rel="noopener">Abrir planilha</a>
       </div>
       <p class="msg err" id="formMissing" hidden>O formulário ainda não foi criado. Na planilha, abra Extensões › Apps Script, cole o script do painel e rode a função <b>criarFormularios</b>. Enquanto isso, registre direto na aba Registros.</p>
       <ol class="howto">
-        <li>Um envio por município e por dia. Para <b>atualizar</b> um município já informado, abra o município no painel e clique em <b>"Atualizar este município"</b>: o formulário abre com o que já foi registrado.</li>
+        <li>Para <b>atualizar</b> um município já informado, abra o município no painel e clique em <b>"Atualizar este município"</b>. O editor abre com o que já foi registrado; mude só o que precisa e clique em Enviar. Para um município novo, use "Novo registro no painel".</li>
         <li>Cada envio substitui o valor anterior do critério informado. Critério deixado em branco continua como estava; "Não atingido" zera o critério.</li>
         <li>Óbitos e atendimentos: informe só o número do <b>percentual acima da média diária</b> (ex.: 72). O nível é calculado sozinho.</li>
         <li>Só entram no cálculo os registros com Status <b>Confirmado</b>. O grau validado pela equipe vai na coluna <b>Grau validado</b>.</li>
-        <li><b>Mudança do nível de calor</b> do estado (0 a 4, escala da SES-RJ): clique em "Registrar mudança do nível de calor", escolha o novo nível e cole o comunicado. A primeira linha do comunicado aparece em destaque no cabeçalho. O mesmo link fica no tooltip de cada nível do cabeçalho.</li>
+        <li><b>Mudança do nível de calor</b> do estado (0 a 4, escala da SES-RJ): clique em "Registrar mudança do nível de calor", escolha o novo nível, informe a data e hora da mudança (se ficar em branco, vale o momento do envio) e cole o comunicado. A primeira linha do comunicado aparece em destaque no cabeçalho. O mesmo link fica no tooltip de cada nível do cabeçalho.</li>
       </ol>
     </section>
     <section class="panel">
@@ -779,15 +821,19 @@ const CN=CRITS.map(c=>norm(c.n));
 // "Grau informado": só o grau, sem critérios detalhados
 const GI_N=norm("Grau informado");
 const giDe=s=>{const m=/([123])/.exec(String(s||""));return m?"g"+m[1]:null};
+const T_GRAU="Grau informado (só quando os critérios não forem detalhados)";
+const GI_OP={g1:"🟧 GRAU 1 - MODERADO IMPACTO",g2:"🟥 GRAU 2 - ALTO IMPACTO",g3:"🟪 GRAU 3 - MUITO ALTO IMPACTO"};
+const GI_NENHUM="Sem grau informado (usar os critérios)";
+const giNenhum=s=>/^(nenhum|sem grau)/.test(norm(s));
 let ALL=BASE_RAW.map((r,i)=>{const isGi=norm(r[3])===GI_N;
   return {id:"b"+i,ev:r[0],dh:r[1],mun:r[2],c:isGi?-1:CN.indexOf(norm(r[3])),gi:isGi?giDe(r[4]):null,lv:0,val:r[5],d:r[6],fonte:"TESTE",ok:true,ord:i}})
-  .filter(r=>r.c>=0||r.gi).map(r=>(r.c>=0&&(r.lv=nivelDe(r.c,BASE_RAW[+r.id.slice(1)][4],r.val)),r));
+  .filter(r=>r.c>=0||r.gi||(r.c<0&&giNenhum(BASE_RAW[+r.id.slice(1)][4]))).map(r=>(r.c>=0&&(r.lv=nivelDe(r.c,BASE_RAW[+r.id.slice(1)][4],r.val)),r));
 // links dos formulários criados pelo script (usados quando a planilha não informa)
 const FM_PADRAO={"__endereco__":"https://docs.google.com/forms/d/e/1FAIpQLSdpYVTaUu3rAuAJOQ2woFDn2-5jGb1LnuwV5xFMhnFBC5Rq4Q/viewform",
  "__form_nr__":"https://docs.google.com/forms/d/e/1FAIpQLScecNlHyNyuBxFe3DYNP03QSFN1OjuplgsfYCnOj5y2D1Ljyg/viewform",
  "Data do evento":"1727948549","Município":"1756116086","Fonte":"786528174","1. EHF · Fator de Excesso de Calor":"471923981",
  "2. Óbitos · % acima da média diária":"2072450836","3. Atendimentos a gestantes e/ou vulneráveis · % acima da média diária":"1399855159",
- "4. Abastecimento de energia ou água":"739025367","5. Nível de resposta ao excesso de calor":"859135960","6. Comoção social":"2080668846","Detalhes / observações":"1987768008"};
+ "4. Abastecimento de energia ou água":"739025367","5. Nível de resposta ao excesso de calor":"859135960","6. Comoção social":"2080668846","Detalhes / observações":"1987768008","Grau informado (só quando os critérios não forem detalhados)":"1429765201"};
 let MODO_TESTE=true;
 let EV=null,SEL=null,PUBLIC=false,SRC="embutido",SRCMSG="Conectando à planilha…",LIDO=null,VALS={},RED={},FM=Object.assign({},FM_PADRAO),DRILL=null;
 const recs=()=>ALL.filter(r=>r.ev===EV);
@@ -806,7 +852,9 @@ function compute(){
     o.n=o.lv.filter(x=>x>0).length;o.n2=o.lv.filter(x=>x>=2).length;o.n3=o.lv.filter(x=>x>=3).length;
     o.idx=o.lv.reduce((a,b)=>a+b,0);
     o.g=o.n3>=MINCRIT?"g3":o.n2>=MINCRIT?"g2":o.n>=MINCRIT?"g1":"obs";
-    o.semCrit=!!(o.giRec&&!o.rec.some(Boolean));if(o.semCrit)o.g=o.giRec.gi;
+    o.gCrit=o.g;o.gInf=o.giRec&&o.giRec.gi?o.giRec.gi:null;
+    o.semCrit=!!(o.gInf&&!o.rec.some(Boolean));
+    if(o.gInf)o.g=o.gInf;   // o grau informado pela equipe prevalece sobre o calculado
     o.ob=o.rec[1]?pctNum(o.rec[1].val):null;o.at=o.rec[2]?pctNum(o.rec[2].val):null;
     const v=(VALS[EV]||{})[o.mun];o.vg=v||null;return o});
   const gr={g3:3,g2:2,g1:1,obs:0};
@@ -1001,7 +1049,7 @@ function linkAtualizar(mun){
   const o=DATA.find(x=>x.mun===mun);
   if(o){
     new Set(o.rec.filter(Boolean).flatMap(r=>String(r.fonte||"").split(/\s*,\s*/))).forEach(f=>{if(FONTES_FORM.includes(f))add("Fonte",f)});
-    if(o.semCrit)add("Grau informado (só quando os critérios não forem detalhados)",GL[o.g]);
+    if(o.gInf)add(T_GRAU,GI_OP[o.gInf]);
     o.rec.forEach((r,c)=>{if(!r)return;
       if(CRITS[c].tipo==="pct"){const v=pctNum(r.val);add(CRITS[c].q,v===null?"":String(v))}
       else add(CRITS[c].q,r.lv?CRITS[c].op[r.lv-1]:NA)});
@@ -1009,8 +1057,7 @@ function linkAtualizar(mun){
   return base+(base.includes("?")?"&":"?")+P.toString();
 }
 function botaoAtualizar(mun,novo){
-  const u=linkAtualizar(mun);if(!u)return "";
-  return `<a class="upd pub-hide" href="${esc(u)}" target="_blank" rel="noopener">${novo?"Registrar este município":"Atualizar este município"} ›</a>`;
+  return `<button type="button" class="upd pub-hide" data-edit="${esc(mun)}">${novo?"Registrar este município":"Atualizar este município"} ›</button>`;
 }
 function goDetail(m){SEL=m;render();document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"})}
 function renderDetail(){
@@ -1020,6 +1067,7 @@ function renderDetail(){
   el.innerHTML=`<div class="dhead"><div><span class="lbl">${pos}º mais impactado · REDEC ${esc(RED[o.mun]||REDEC[o.mun]||"não informada")}</span><h3>${esc(o.mun)}</h3></div>
     <div class="dmeta">${MODO_TESTE?'<span class="tst" style="font-size:13px;padding:5px 8px">Registro de teste</span>':""}${botaoAtualizar(o.mun,false)}<span class="chip ${o.g}" style="font-size:16px;padding:5px 12px">${GL[o.g]}${GLL[o.g]?" · "+GLL[o.g]:""}</span>
     ${o.vg&&o.vg!==o.g?`<span class="chip ghost pub-hide" title="Grau informado na coluna Grau validado da planilha">Validação da equipe: ${GL[o.vg]}</span>`:""}</div></div>
+    ${!o.semCrit&&o.gInf?`<div class="gi-note"><b>Grau informado pela equipe: ${GL[o.gInf]}</b><p>${o.gInf===o.gCrit?"Confere com o grau calculado pelos critérios.":`Pelos critérios registrados, o grau calculado seria ${GL[o.gCrit].toLowerCase()}. Vale o grau informado.`}</p></div>`:""}
     ${o.semCrit?`<div class="gi-note"><b>Grau informado · critérios não detalhados</b><p>O grau deste município foi registrado diretamente, sem a informação de cada critério da Matriz ICR. Por isso não há índice de impacto nem destaque na Matriz ICR.</p>${o.giRec.d?`<p class="pub-hide">${esc(o.giRec.d)}</p>`:""}${o.giRec.fonte?`<p class="pub-hide src">Fonte: ${esc(o.giRec.fonte)}${o.giRec.dh?" · "+esc(o.giRec.dh):""}</p>`:""}</div>`:`<div class="nums"><div><b>${o.idx}/${IDXMAX}</b><span>índice de impacto</span></div><div><b>${o.n}</b><span>critérios em moderado ou acima</span></div><div><b>${o.n2}</b><span>critérios em alto ou acima</span></div><div><b>${o.n3}</b><span>critérios em muito alto</span></div>
       <div><b>${pct(o.ob)}</b><span>óbitos acima da média</span></div><div><b>${pct(o.at)}</b><span>atendimentos acima da média</span></div></div>`}
     ${o.semCrit?"":`<div class="crits">`+CRITS.map((cr,j)=>{const r=o.rec[j],lv=o.lv[j],v=valTxt(j,r);return `<div class="crit ${lv?"":"off"}">
@@ -1122,7 +1170,7 @@ function rowsFromCSV(csv){
   t.slice(1).forEach((r,i)=>{const g=k=>ix[k]<0?"":String(r[ix[k]]??"").trim();
     const mun=MN[norm(g("mun"))];if(!mun)return;
     const cn=norm(g("cr"));
-    if(cn===GI_N){const gi=giDe(g("nv"));if(!gi)return;const st0=norm(g("st"));
+    if(cn===GI_N){const gi=giDe(g("nv"));if(!gi&&!giNenhum(g("nv")))return;const st0=norm(g("st"));
       out.push({id:"s"+i,ev:g("ev")||"Sem data",mun,c:-1,gi,lv:0,val:"",d:g("d"),fonte:g("fo"),dh:g("dh"),ok:st0===""||st0.startsWith("confirm"),sub:st0.startsWith("substitu"),ord:i});
       if(g("re")&&!/^#/.test(g("re")))red[mun]=g("re");return}
     let c=CN.indexOf(cn);if(c<0)c=SHORT.indexOf(cn);if(c<0)c=CN.findIndex(x=>cn&&(x.startsWith(cn)||cn.startsWith(x)));if(c<0)return;
@@ -1186,20 +1234,20 @@ function resumoDias(){
   EV=keep;return S;
 }
 function rotuloDia(s){return `${s.ev}: ${s.g==="obs"?"com registro, abaixo do grau 1":GL[s.g]}; ${s.n} ${s.n>1?"municípios":"município"} (${s.list.map(o=>o.mun).join(", ")}). Abrir o painel deste dia`}
-let CAL_VIEW="ano",CAL_T=null;
+let CAL_VIEW="quad",CAL_T=null;
 const MESC=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-function calInicio(){const k=dkey(EV),now=new Date();return k?Math.floor(k/10000)*12+Math.floor(k/100)%100-1:now.getFullYear()*12+now.getMonth()}
+function calInicio(){const now=new Date();return now.getFullYear()*12+now.getMonth()}
 function calNorm(t){return CAL_VIEW==="ano"?Math.floor(t/12)*12:t}
 function renderCal(){
   const grid=document.getElementById("calGrid");esconderCalTip();
   CAL_S=resumoDias();
   if(CAL_T===null)CAL_T=calInicio();
   const now=new Date(),hk=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate(),cur=dkey(EV);
-  const n=CAL_VIEW==="ano"?12:CAL_VIEW==="tri"?3:1;
-  const t0=CAL_VIEW==="ano"?Math.floor(CAL_T/12)*12:CAL_VIEW==="tri"?CAL_T-1:CAL_T;
+  const n=CAL_VIEW==="ano"?12:CAL_VIEW==="quad"?4:1;
+  const t0=CAL_VIEW==="ano"?Math.floor(CAL_T/12)*12:CAL_VIEW==="quad"?Math.floor(CAL_T/12)*12+Math.floor((CAL_T%12)/4)*4:CAL_T;
   const nomeM=t=>MESES[t%12].charAt(0)+MESES[t%12].slice(1).toLowerCase();
-  document.getElementById("cvRot").textContent=CAL_VIEW==="ano"?String(Math.floor(t0/12)):CAL_VIEW==="tri"
-    ?`${MESC[t0%12]}/${Math.floor(t0/12)} a ${MESC[(t0+2)%12]}/${Math.floor((t0+2)/12)}`:`${nomeM(t0)} de ${Math.floor(t0/12)}`;
+  document.getElementById("cvRot").textContent=CAL_VIEW==="ano"?String(Math.floor(t0/12)):CAL_VIEW==="quad"
+    ?`${MESC[t0%12]} a ${MESC[(t0+3)%12]} de ${Math.floor(t0/12)}`:`${nomeM(t0)} de ${Math.floor(t0/12)}`;
   ["Ano","Tri","Mes"].forEach(x=>{const b=document.getElementById("cv"+x);b.setAttribute("aria-pressed",b.dataset.v===CAL_VIEW)});
   grid.className="cal-grid "+CAL_VIEW;
   let h="",nPer=0;
@@ -1211,7 +1259,7 @@ function renderCal(){
       const k=y*10000+(m+1)*100+d,s=CAL_S[k],cls=["cd"];
       if(k===hk)cls.push("hoje");if(k>hk)cls.push("fut");
       if(s){nImp++;cls.push(s.g);if(k===cur)cls.push("cur");
-        const extra=CAL_VIEW==="tri"?`<small>${s.n}<span class="u"> mun.</span></small>`
+        const extra=CAL_VIEW==="quad"?`<small>${s.n}<span class="u"> mun.</span></small>`
           :CAL_VIEW==="mes"?`<small class="mc">${s.n} mun.</small><span class="mn">${s.list.slice(0,3).map(o=>`<i>${esc(o.mun)}</i>`).join("")}${s.list.length>3?`<i>+ ${s.list.length-3}</i>`:""}</span>`:"";
         cells+=`<button type="button" class="${cls.join(" ")}" data-k="${k}" aria-label="${esc(rotuloDia(s))}"><b>${d}</b>${extra}</button>`}
       else cells+=`<span class="${cls.join(" ")} none"${k===hk?' title="Hoje"':""}><b>${d}</b></span>`;
@@ -1226,8 +1274,8 @@ function renderCal(){
   document.getElementById("calSub").textContent=`${nPer} ${nPer===1?"dia":"dias"} com impacto no período · ${nd} no total${MODO_TESTE?" · DADOS DE TESTE":""}`;
 }
 (function(){
-  ["cvAno","cvTri","cvMes"].forEach(id=>document.getElementById(id).onclick=e=>{CAL_VIEW=e.currentTarget.dataset.v;CAL_T=calInicio();renderCal()});
-  const passo=()=>CAL_VIEW==="ano"?12:CAL_VIEW==="tri"?3:1;
+  ["cvAno","cvTri","cvMes"].forEach(id=>document.getElementById(id).onclick=e=>{CAL_VIEW=e.currentTarget.dataset.v;if(CAL_T===null)CAL_T=calInicio();renderCal()});
+  const passo=()=>CAL_VIEW==="ano"?12:CAL_VIEW==="quad"?4:1;
   document.getElementById("cvAnt").onclick=()=>{CAL_T-=passo();renderCal()};
   document.getElementById("cvPro").onclick=()=>{CAL_T+=passo();renderCal()};
   document.getElementById("cvHoje").onclick=()=>{const d=new Date();CAL_T=d.getFullYear()*12+d.getMonth();renderCal()};
@@ -1257,10 +1305,10 @@ function abrirDia(k){const s=CAL_S[k];if(!s)return;esconderCalTip();
 function setPressed(on,off){on.setAttribute("aria-pressed","true");off.setAttribute("aria-pressed","false")}
 const vg=document.getElementById("vGestor"),vp=document.getElementById("vPublico");
 vg.onclick=()=>{PUBLIC=false;setPressed(vg,vp);render()};
-vp.onclick=()=>{PUBLIC=true;setPressed(vp,vg);if(!document.getElementById("vwForm").hidden)showTab("painel");render()};
+vp.onclick=()=>{PUBLIC=true;setPressed(vp,vg);if(!document.getElementById("vwForm").hidden||!document.getElementById("vwEdit").hidden)showTab("painel");render()};
 document.getElementById("btnAtual").onclick=()=>lerPlanilha(true);
 const tP=document.getElementById("tPainel"),tF=document.getElementById("tForm"),tI=document.getElementById("tIcr"),tC=document.getElementById("tCal"),tR=document.getElementById("tRef");
-function showTab(t){document.getElementById("vwPainel").style.display=t==="painel"?"grid":"none";document.getElementById("vwForm").hidden=t!=="form";
+function showTab(t){document.getElementById("vwPainel").style.display=t==="painel"?"grid":"none";document.getElementById("vwForm").hidden=t!=="form";document.getElementById("vwEdit").hidden=t!=="edit";
   document.getElementById("vwIcr").hidden=t!=="icr";document.getElementById("vwCal").hidden=t!=="cal";document.getElementById("vwRef").hidden=t!=="ref";tR.setAttribute("aria-selected",t==="ref");if(t!=="cal")esconderCalTip();
   tP.setAttribute("aria-selected",t==="painel");tF.setAttribute("aria-selected",t==="form");tI.setAttribute("aria-selected",t==="icr");tC.setAttribute("aria-selected",t==="cal")}
 tP.onclick=()=>showTab("painel");
@@ -1269,6 +1317,145 @@ tF.onclick=()=>showTab("form");
 tR.onclick=()=>showTab("ref");
 tI.onclick=()=>{ICR_MUN=DATA.some(o=>o.mun===SEL)?SEL:ICR_MUN;showTab("icr");renderIcr()};
 document.getElementById("icrMun").onchange=e=>{ICR_MUN=e.target.value;renderIcr()};
+// ================= Editor do registro (envia direto ao formulário do Google) =================
+let ED=null;
+function estadoMun(ev,mun){const k=EV;EV=ev;const L=compute();EV=k;return L.find(o=>o.mun===mun)||null}
+function edCarregar(){
+  const o=ED.mun?estadoMun(ED.ev,ED.mun):null;
+  ED.antes={lv:o?o.lv.slice():Array(NC).fill(null),tem:o?o.rec.map(Boolean):Array(NC).fill(false),val:o?o.rec.map(r=>r?String(pctNum(r.val)??""):""):Array(NC).fill(""),gi:o?o.gInf:null};
+  const recs=o?o.rec.filter(Boolean).concat(o.giRec?[o.giRec]:[]):[];
+  recs.sort((a,b)=>dhKey(b.dh)-dhKey(a.dh));
+  ED.detAntes=(recs.find(r=>r.d)||{}).d||"";
+  ED.fontes=[...new Set(recs.flatMap(r=>String(r.fonte||"").split(/\s*,\s*/)).filter(Boolean))];
+  ED.novo=!o;
+}
+function abrirEditor(mun,ev){
+  ED={mun:mun||"",ev:ev||EV||"",msg:null};edCarregar();
+  showTab("edit");renderEditor();scrollTo({top:0,behavior:"smooth"});
+}
+function edDataISO(ev){const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(ev||"");return m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:""}
+const GRAU_ROT={g1:"Grau 1 - Moderado impacto",g2:"Grau 2 - Alto impacto",g3:"Grau 3 - Muito alto impacto"};
+function renderEditor(){
+  const el=document.getElementById("vwEdit");if(!ED){el.innerHTML="";return}
+  const munis=MUNIS.map(m=>m.n).sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  const outras=ED.fontes.filter(f=>!FONTES_FORM.includes(f));
+  el.innerHTML=`<div class="edbar"><div><small id="edKind">${ED.novo?"Novo registro":"Editando o registro de"}</small><b id="edTit">${esc(ED.mun||"Escolha o município")}</b><span class="ev" id="edEv">dia ${esc(ED.ev||"—")}</span></div>
+      <div class="acts"><button type="button" class="canc" id="edCanc">Cancelar</button><button type="button" class="env" id="edEnv" disabled>Enviar</button></div></div>
+    ${MODO_TESTE?'<p class="lbl" style="margin:0"><span class="tst">Teste</span> O painel está em modo teste: o que for enviado aqui entra na planilha de teste.</p>':""}
+    <section class="panel" style="display:grid;gap:12px">
+      <div class="edid">
+        <label>Data do evento<input type="date" id="edData" value="${edDataISO(ED.ev)}"></label>
+        <label>Município<select id="edMun"><option value="">Escolha…</option>${munis.map(n=>`<option${n===ED.mun?" selected":""}>${esc(n)}</option>`).join("")}</select></label>
+        <div><span class="lbl">Fonte</span><div class="edfo">${FONTES_FORM.map(f=>`<label><input type="checkbox" class="edF" value="${esc(f)}"${ED.fontes.includes(f)?" checked":""}> ${esc(f)}</label>`).join("")}
+          <label>Outra: <input type="text" id="edFo" value="${esc(outras.join(", "))}" size="16"></label></div></div>
+      </div>
+      <p class="lbl" style="margin:0">Mude só o que precisa. O que não for alterado continua como estava. "Não atingido" zera o critério.</p>
+    </section>
+    <div class="edcrits" id="edCrits"></div>
+    <section class="panel edc edgi" id="edGi"></section>
+    <section class="panel"><label class="lbl" for="edDet" style="display:block;margin-bottom:4px">Detalhes / observações</label>
+      <textarea id="edDet" class="eddet" placeholder="Ex.: 37,6 °C registrado pelo INMET; comunicado do COR-Rio…">${esc(ED.detAntes)}</textarea></section>
+    <section class="panel edres" id="edRes"></section>`;
+  desenharCrits();
+  const at=()=>{const d=document.getElementById("edData").value,m=document.getElementById("edMun").value;
+    const ev=d?d.split("-").reverse().join("/"):ED.ev;
+    if(ev!==ED.ev||m!==ED.mun){ED.ev=ev;ED.mun=m;edCarregar();ED.msg=null;
+      document.getElementById("edTit").textContent=m||"Escolha o município";document.getElementById("edEv").textContent="dia "+ev;
+      document.getElementById("edKind").textContent=ED.novo?"Novo registro":"Editando o registro de";
+      document.getElementById("edDet").value=ED.detAntes;
+      document.querySelectorAll(".edF").forEach(c=>c.checked=ED.fontes.includes(c.value));desenharCrits()}};
+  document.getElementById("edData").onchange=at;document.getElementById("edMun").onchange=at;
+  document.getElementById("edCanc").onclick=()=>{ED=null;showTab("painel")};
+  document.getElementById("edEnv").onclick=enviarEditor;
+  document.getElementById("edDet").oninput=resumoEditor;
+}
+function desenharCrits(){
+  const box=document.getElementById("edCrits"),A=ED.antes;
+  box.innerHTML=CRITS.map((cr,c)=>{
+    const tem=A.tem[c],lv=A.lv[c];
+    if(cr.tipo==="pct")return `<div class="edc" data-c="${c}"><h3>${c+1}. ${esc(cr.n)}<span class="edtag"></span></h3>
+      <label class="edpct"><input type="number" min="0" step="1" inputmode="numeric" placeholder="%" value="${esc(A.val[c])}"> % acima da média diária <b class="edlv"></b></label>
+      <p class="lbl" style="margin:0">40% = moderado · 70% = alto · 100% = muito alto</p></div>`;
+    const ops=(tem?[]:[["","Não informado",""]]).concat([["0",NA,""]]).concat(cr.op.map((o,i)=>[String(i+1),o,cr.t[i]]));
+    const cur=tem?String(lv):"";
+    return `<div class="edc" data-c="${c}"><h3>${c+1}. ${esc(cr.n)}<span class="edtag"></span></h3>${ops.map(([v,nome,desc])=>{
+      const curto=nome.length<=12;
+      return `<label class="edop lvop${v||"x"}"><input type="radio" name="edc${c}" value="${v}"${v===cur?" checked":""}><span><b>${v&&v!=="0"?LVN[+v]+": ":""}${esc(curto?nome:"")}</b>${!curto&&desc?esc(desc):(curto?"":esc(nome))}</span></label>`}).join("")}</div>`}).join("");
+  const gi=A.gi||"";
+  document.getElementById("edGi").innerHTML=`<h3>Grau informado<span class="edtag"></span></h3>
+    <p class="lbl" style="margin:0">Use quando a equipe definir o grau. Se marcado, prevalece sobre o grau calculado pelos critérios.</p>
+    <div class="edgis">${[["","Nenhum (usar os critérios)"],["g1",GRAU_ROT.g1],["g2",GRAU_ROT.g2],["g3",GRAU_ROT.g3]].map(([v,t])=>
+      `<label class="edgiop ${v||"g0"}"><input type="radio" name="edgi" value="${v}"${v===gi?" checked":""}><i></i><span>${esc(t)}</span></label>`).join("")}</div>`;
+  box.querySelectorAll("input").forEach(i=>i.oninput=i.onchange=resumoEditor);
+  document.querySelectorAll("#edGi input").forEach(i=>i.onchange=resumoEditor);
+  document.querySelectorAll(".edF,#edFo").forEach(i=>i.oninput=i.onchange=resumoEditor);
+  resumoEditor();
+}
+function coletarEditor(){
+  const A=ED.antes,mud=[],lvNovo=A.lv.map(x=>x||0);
+  document.querySelectorAll("#edCrits .edc").forEach(box=>{const c=+box.dataset.c;let k="";
+    if(CRITS[c].tipo==="pct"){const i=box.querySelector("input"),v=i.value.trim();
+      const lvl=v===""?null:nivelPct(+v);box.querySelector(".edlv").textContent=lvl===null?"":"→ "+LVN[lvl].toLowerCase();
+      if(v!==""&&v!==A.val[c]){mud.push({c,v});lvNovo[c]=lvl;k="alterado"}}
+    else{const r=box.querySelector("input:checked"),v=r?r.value:"";
+      if(v!==""&&(!A.tem[c]||+v!==A.lv[c])){mud.push({c,v:+v});lvNovo[c]=+v;k="alterado"}}
+    box.classList.toggle("mud",!!k);box.querySelector(".edtag").textContent=k});
+  const gr=document.querySelector("#edGi input:checked"),giN=gr?gr.value:"";
+  const giMud=giN!==(A.gi||"");document.querySelector("#edGi .edtag").textContent=giMud?"alterado":"";
+  const det=document.getElementById("edDet").value.trim(),detMud=det!==ED.detAntes.trim();
+  const fontes=[...document.querySelectorAll(".edF:checked")].map(c=>c.value),outra=document.getElementById("edFo").value.trim();
+  const n1=lvNovo.filter(x=>x>=1).length,n2=lvNovo.filter(x=>x>=2).length,n3=lvNovo.filter(x=>x>=3).length;
+  const gCrit=n3>=MINCRIT?"g3":n2>=MINCRIT?"g2":n1>=MINCRIT?"g1":(lvNovo.some(x=>x)?"obs":null);
+  return {mud,giMud,giN,det,detMud,fontes,outra,gCrit,gFinal:giN||gCrit};
+}
+function resumoEditor(){
+  const r=coletarEditor(),el=document.getElementById("edRes");
+  const n=r.mud.length+(r.giMud?1:0)+(r.detMud?1:0);
+  const li=[...r.mud.map(x=>`<li>${esc(CRITS[x.c].n)}: ${CRITS[x.c].tipo==="pct"?"+"+esc(x.v)+"% ("+LVN[nivelPct(+x.v)].toLowerCase()+")":esc(x.v===0?NA:LVN[x.v]+" · "+CRITS[x.c].op[x.v-1])}</li>`),
+    ...(r.giMud?[`<li>Grau informado: ${esc(r.giN?GRAU_ROT[r.giN]:"nenhum (usar os critérios)")}</li>`]:[]),...(r.detMud?["<li>Detalhes / observações</li>"]:[])];
+  const g=r.gFinal;
+  el.innerHTML=(ED.msg?`<div class="edmsg ${ED.msg[0]}">${ED.msg[1]}</div>`:"")+
+    `<div class="edprev"><span class="lbl">Resultado com estas escolhas</span>${g?`<span class="chip ${g}">${GL[g]}${GLL[g]?" · "+GLL[g]:""}</span>`:`<span class="chip none">Sem grau</span>`}${r.giN&&r.gCrit&&r.gCrit!==r.giN?`<small>pelos critérios: ${GL[r.gCrit].toLowerCase()}</small>`:""}</div>`+
+    (n?`<b>${n} ${n>1?"alterações":"alteração"} para enviar</b><ul>${li.join("")}</ul>`:`<span class="lbl">Nenhuma alteração ainda</span>`);
+  const b=document.getElementById("edEnv");if(b)b.disabled=!n||!ED.mun||!document.getElementById("edData").value;
+  return r;
+}
+function edParams(r,prefill){
+  const P=new URLSearchParams(),id=t=>FM[t],put=(t,v)=>{const k=id(t);if(k&&v!==""&&v!=null)P.append("entry."+k,v)};
+  if(prefill)P.append("usp","pp_url");
+  const [y,m,d]=document.getElementById("edData").value.split("-");
+  if(prefill)put("Data do evento",`${y}-${m}-${d}`);
+  else{const k=id("Data do evento");P.append(`entry.${k}_year`,y);P.append(`entry.${k}_month`,String(+m));P.append(`entry.${k}_day`,String(+d))}
+  put("Município",ED.mun);
+  r.fontes.forEach(f=>put("Fonte",f));
+  if(r.outra&&id("Fonte")){P.append("entry."+id("Fonte"),"__other_option__");P.append("entry."+id("Fonte")+".other_option_response",r.outra)}
+  r.mud.forEach(x=>{const cr=CRITS[x.c];put(cr.q,cr.tipo==="pct"?String(x.v):(x.v===0?NA:cr.op[x.v-1]))});
+  if(r.giMud)put(T_GRAU,r.giN?GI_OP[r.giN]:GI_NENHUM);
+  put("Detalhes / observações",r.det);
+  if(!prefill)P.append("pageHistory","0");
+  return P;
+}
+function edConfere(r){const o=estadoMun(ED.ev,ED.mun);if(!o)return false;
+  return r.mud.every(x=>CRITS[x.c].tipo==="pct"?String(pctNum(o.rec[x.c]&&o.rec[x.c].val))===String(+x.v):o.rec[x.c]&&o.lv[x.c]===x.v)&&(!r.giMud||(o.gInf||"")===r.giN)}
+async function enviarEditor(){
+  const r=resumoEditor();if(!ED.mun)return;
+  const base=/^https?:/.test(FM["__endereco__"]||"")?FM["__endereco__"]:"";
+  if(!base||!FM["Município"]||!FM["Data do evento"]){ED.msg=["err","O painel ainda não leu os códigos do formulário na planilha. Clique em Atualizar e tente de novo."];resumoEditor();return}
+  if(r.giMud&&!FM[T_GRAU]){ED.msg=["err","O formulário ainda não tem a pergunta do grau informado. Rode a função atualizarFormularios no Apps Script."];resumoEditor();return}
+  const pre=base+(base.includes("?")?"&":"?")+edParams(r,true).toString();
+  const btn=document.getElementById("edEnv");btn.disabled=true;btn.textContent="Enviando…";
+  try{await fetch(base.replace(/\/viewform.*$/,"/formResponse"),{method:"POST",mode:"no-cors",body:edParams(r,false)})}
+  catch(e){ED.msg=["err",`Esta página não consegue enviar direto ao Google (acontece fora do GitHub). <a href="${esc(pre)}" target="_blank" rel="noopener">Abrir o formulário já preenchido ›</a>`];btn.textContent="Enviar";resumoEditor();return}
+  const mun=ED.mun,ev=ED.ev;
+  ED.msg=["","Enviado. Conferindo na planilha…"];btn.textContent="Enviado";resumoEditor();
+  let t=0;for(const s of [6,15,30,50]){await new Promise(ok=>setTimeout(ok,(s-t)*1000));t=s;
+    try{await lerPlanilha(true)}catch(e){}
+    if(ED&&ED.mun===mun&&ED.ev===ev&&edConfere(r)){edCarregar();ED.msg=["ok","✓ Registro atualizado na planilha e no painel."];desenharCrits();document.getElementById("edDet").value=ED.detAntes;btn.textContent="Enviar";return}}
+  if(ED&&ED.mun===mun){ED.msg=["err",`O envio não apareceu na planilha em 1 minuto. Confira em instantes; se não aparecer, <a href="${esc(pre)}" target="_blank" rel="noopener">abra o formulário já preenchido</a>.`];btn.textContent="Enviar";resumoEditor()}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(b){e.preventDefault();abrirEditor(b.dataset.edit)}});
+document.getElementById("btnNovoReg").onclick=()=>abrirEditor(SEL&&!DATA.some(o=>o.mun===SEL)?SEL:"",EV);
+
 render();
 lerPlanilha(false);
 setInterval(()=>{if(!document.hidden)lerPlanilha(false)},60000);
