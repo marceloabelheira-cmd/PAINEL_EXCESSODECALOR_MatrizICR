@@ -21,7 +21,7 @@
 <style>
 
 /* Layout: sala de situação — faixa institucional (logo + Nível de Resposta), abas Painel / Registrar ocorrência, mapa como peça central, ranking ao lado, detalhe, matriz ICR e relato por REDEC abaixo */
-:root{
+:root{--gi-bg:#fff6e6;--gi-bd:#f1c27d;
   --bg:#eef1f6; --panel:#ffffff; --panel2:#f5f7fb; --line:#d5dbe6; --fg:#141d33; --muted:#59647a;
   --navy:#1d2859; --orange:#f26328;
   --accent:#24408f; --accent-soft:#dde5f6;
@@ -34,12 +34,12 @@
   --f-body:"Barlow","Segoe UI",Roboto,Arial,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gi-bg:#2b2414;--gi-bd:#8a6a2e;
   --bg:#0b1222; --panel:#121c31; --panel2:#17233c; --line:#26344f; --fg:#e7edf7; --muted:#95a3bb;
   --accent:#7d9fec; --accent-soft:#1c2d55;
   --g0:#1c2943; --obs:#4d6890; --lv1:#1f3566; --lv2:#4566b8; --lv3:#8fb0f5;
   --ok:#6fd39b; --ok-soft:#163a28; --warn:#f0c75a; --warn-soft:#3a2f10; --err:#ff8a9a; color-scheme:dark}}
-:root[data-theme="dark"]{
+:root[data-theme="dark"]{--gi-bg:#2b2414;--gi-bd:#8a6a2e;
   --bg:#0b1222; --panel:#121c31; --panel2:#17233c; --line:#26344f; --fg:#e7edf7; --muted:#95a3bb;
   --accent:#7d9fec; --accent-soft:#1c2d55;
   --g0:#1c2943; --obs:#4d6890; --lv1:#1f3566; --lv2:#4566b8; --lv3:#8fb0f5;
@@ -274,9 +274,9 @@ table.icrt{border-collapse:collapse;width:100%;min-width:1000px;font-family:Cali
 .icrt.foco td.n.hit{background:#1f3864;color:#fff}
 .icrt tr.sum td{background:#f2f2f2;font:700 14px Calibri,Arial,sans-serif;padding:8px}
 .icrt tr.sum td.win{box-shadow:inset 0 0 0 4px #000}
-a.upd{display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:#fff;text-decoration:none;border-radius:8px;padding:7px 12px;font:700 14px var(--f-display);letter-spacing:.06em;text-transform:uppercase}
-a.upd:hover{filter:brightness(1.08)}
-a.upd:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.upd{display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:#fff;text-decoration:none;border-radius:8px;padding:7px 12px;font:700 14px var(--f-display);letter-spacing:.06em;text-transform:uppercase}
+.upd:hover{filter:brightness(1.08)}
+.upd:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .axr .lbl{margin-right:4px}
 .axr button{border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;font:600 13px var(--f-body);cursor:pointer}
 
@@ -499,8 +499,7 @@ body:not(.modo-teste) .so-teste{display:none!important}
 .cal-grid.mes .cd .mn{display:grid;gap:1px;width:100%}
 .cal-grid.mes .cd .mn i{font:500 11.5px/1.2 var(--f-body);font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:600px){.cal-grid.mes .cd{min-height:60px;padding:4px}.cal-grid.mes .cd .mn{display:none}.cal-grid.mes .cd .mc{display:block;font-size:9px}.cal-nav b{min-width:0;font-size:17px}}
-.upd{cursor:pointer;font:inherit}
-button.upd{border:0}
+button.upd{border:0;cursor:pointer;min-height:36px}
 .edbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--navy);color:#fff;border-radius:10px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;box-shadow:0 6px 18px rgba(10,20,50,.18)}
 .edbar small{display:block;font:600 11.5px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:#ffb58f}
 .edbar b{font:700 22px/1.1 var(--f-display)}
@@ -536,6 +535,14 @@ button.upd{border:0}
 .edmsg{padding:10px 12px;border-radius:8px;font-size:14px;background:var(--panel2);border:1px solid var(--line)}
 .edmsg.ok{border-color:#2e9e4f}.edmsg.err{border-color:#c0392b}.edmsg a{color:var(--accent);font-weight:600}
 .edc:focus-within,.edgiop:focus-within{outline:2px solid var(--accent)}
+.edgi{background:var(--gi-bg);border:1px solid var(--gi-bd);border-left:5px solid var(--gi-bd)}
+.edgi .edgiop{background:var(--panel)}
+.edclr{margin-left:auto;border:0;background:none;color:var(--accent);font:600 12px var(--f-body);text-decoration:underline;cursor:pointer;padding:0 0 0 8px;text-transform:none;letter-spacing:0}
+.edc h3{align-items:baseline}
+.toast{position:fixed;z-index:120;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 32px));display:flex;gap:12px;align-items:flex-start;background:var(--navy);color:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 10px 30px rgba(10,20,50,.3);font-size:15px;line-height:1.4;border-left:6px solid var(--orange)}
+.toast.ok{border-left-color:#2e9e4f}.toast.err{border-left-color:#e74c3c}
+.toast a{color:#ffd2b8;font-weight:700}
+.toast span{flex:1}.toast button{border:0;background:none;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0 4px;min-width:32px;min-height:32px}
 .chip.mix{background:linear-gradient(90deg,var(--g1) 50%,var(--g2) 50%);color:#fff}
 </style>
 
@@ -701,6 +708,7 @@ button.upd{border:0}
     <p class="foot" style="text-align:left;margin:0">A cor do dia segue o maior grau entre os municípios. No quadrimestre aparece também a quantidade de municípios, e no mês os nomes deles. Todos os meses do período aparecem, mesmo sem registro. Clique no dia para abrir o painel daquele dia.</p>
   </div>
   <div class="caltip" id="calTip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <div id="vwRef" class="refgrid" hidden>
     <section class="panel link-inmet">
@@ -1376,18 +1384,19 @@ function desenharCrits(){
     if(cr.tipo==="pct")return `<div class="edc" data-c="${c}"><h3>${c+1}. ${esc(cr.n)}<span class="edtag"></span></h3>
       <label class="edpct"><input type="number" min="0" step="1" inputmode="numeric" placeholder="%" value="${esc(A.val[c])}"> % acima da média diária <b class="edlv"></b></label>
       <p class="lbl" style="margin:0">40% = moderado · 70% = alto · 100% = muito alto</p></div>`;
-    const ops=(tem?[]:[["","Não informado",""]]).concat([["0",NA,""]]).concat(cr.op.map((o,i)=>[String(i+1),o,cr.t[i]]));
+    const ops=[["0",NA,""]].concat(cr.op.map((o,i)=>[String(i+1),o,cr.t[i]]));
     const cur=tem?String(lv):"";
-    return `<div class="edc" data-c="${c}"><h3>${c+1}. ${esc(cr.n)}<span class="edtag"></span></h3>${ops.map(([v,nome,desc])=>{
+    return `<div class="edc" data-c="${c}"><h3>${c+1}. ${esc(cr.n)}<span class="edtag"></span>${tem?"":`<button type="button" class="edclr" data-clr="edc${c}" hidden>desmarcar</button>`}</h3>${ops.map(([v,nome,desc])=>{
       const curto=nome.length<=12;
       return `<label class="edop lvop${v||"x"}"><input type="radio" name="edc${c}" value="${v}"${v===cur?" checked":""}><span><b>${v&&v!=="0"?LVN[+v]+": ":""}${esc(curto?nome:"")}</b>${!curto&&desc?esc(desc):(curto?"":esc(nome))}</span></label>`}).join("")}</div>`}).join("");
   const gi=A.gi||"";
-  document.getElementById("edGi").innerHTML=`<h3>Grau informado<span class="edtag"></span></h3>
-    <p class="lbl" style="margin:0">Use quando a equipe definir o grau. Se marcado, prevalece sobre o grau calculado pelos critérios.</p>
-    <div class="edgis">${[["","Nenhum (usar os critérios)"],["g1",GRAU_ROT.g1],["g2",GRAU_ROT.g2],["g3",GRAU_ROT.g3]].map(([v,t])=>
+  document.getElementById("edGi").innerHTML=`<h3>Grau informado<span class="edtag"></span><button type="button" class="edclr" data-clr="edgi" hidden>desmarcar</button></h3>
+    <p class="lbl" style="margin:0">Opcional. Use quando a equipe definir o grau: se marcado, prevalece sobre o grau calculado pelos critérios.</p>
+    <div class="edgis">${[["g1",GRAU_ROT.g1],["g2",GRAU_ROT.g2],["g3",GRAU_ROT.g3]].map(([v,t])=>
       `<label class="edgiop ${v||"g0"}"><input type="radio" name="edgi" value="${v}"${v===gi?" checked":""}><i></i><span>${esc(t)}</span></label>`).join("")}</div>`;
   box.querySelectorAll("input").forEach(i=>i.oninput=i.onchange=resumoEditor);
   document.querySelectorAll("#edGi input").forEach(i=>i.onchange=resumoEditor);
+  document.querySelectorAll("#vwEdit .edclr").forEach(b=>b.onclick=()=>{document.querySelectorAll(`input[name="${b.dataset.clr}"]`).forEach(i=>i.checked=false);resumoEditor()});
   document.querySelectorAll(".edF,#edFo").forEach(i=>i.oninput=i.onchange=resumoEditor);
   resumoEditor();
 }
@@ -1400,6 +1409,7 @@ function coletarEditor(){
     else{const r=box.querySelector("input:checked"),v=r?r.value:"";
       if(v!==""&&(!A.tem[c]||+v!==A.lv[c])){mud.push({c,v:+v});lvNovo[c]=+v;k="alterado"}}
     box.classList.toggle("mud",!!k);box.querySelector(".edtag").textContent=k});
+  document.querySelectorAll("#vwEdit .edclr").forEach(b=>b.hidden=!document.querySelector(`input[name="${b.dataset.clr}"]:checked`));
   const gr=document.querySelector("#edGi input:checked"),giN=gr?gr.value:"";
   const giMud=giN!==(A.gi||"");document.querySelector("#edGi .edtag").textContent=giMud?"alterado":"";
   const det=document.getElementById("edDet").value.trim(),detMud=det!==ED.detAntes.trim();
@@ -1412,7 +1422,7 @@ function resumoEditor(){
   const r=coletarEditor(),el=document.getElementById("edRes");
   const n=r.mud.length+(r.giMud?1:0)+(r.detMud?1:0);
   const li=[...r.mud.map(x=>`<li>${esc(CRITS[x.c].n)}: ${CRITS[x.c].tipo==="pct"?"+"+esc(x.v)+"% ("+LVN[nivelPct(+x.v)].toLowerCase()+")":esc(x.v===0?NA:LVN[x.v]+" · "+CRITS[x.c].op[x.v-1])}</li>`),
-    ...(r.giMud?[`<li>Grau informado: ${esc(r.giN?GRAU_ROT[r.giN]:"nenhum (usar os critérios)")}</li>`]:[]),...(r.detMud?["<li>Detalhes / observações</li>"]:[])];
+    ...(r.giMud?[`<li>Grau informado: ${esc(r.giN?GRAU_ROT[r.giN]:"retirado (vale o grau calculado pelos critérios)")}</li>`]:[]),...(r.detMud?["<li>Detalhes / observações</li>"]:[])];
   const g=r.gFinal;
   el.innerHTML=(ED.msg?`<div class="edmsg ${ED.msg[0]}">${ED.msg[1]}</div>`:"")+
     `<div class="edprev"><span class="lbl">Resultado com estas escolhas</span>${g?`<span class="chip ${g}">${GL[g]}${GLL[g]?" · "+GLL[g]:""}</span>`:`<span class="chip none">Sem grau</span>`}${r.giN&&r.gCrit&&r.gCrit!==r.giN?`<small>pelos critérios: ${GL[r.gCrit].toLowerCase()}</small>`:""}</div>`+
@@ -1435,23 +1445,31 @@ function edParams(r,prefill){
   if(!prefill)P.append("pageHistory","0");
   return P;
 }
-function edConfere(r){const o=estadoMun(ED.ev,ED.mun);if(!o)return false;
+let TOAST_T=null;
+function aviso(tipo,html,seg){const t=document.getElementById("toast");clearTimeout(TOAST_T);
+  t.className="toast "+tipo;t.innerHTML=`<span>${html}</span><button type="button" aria-label="Fechar aviso">×</button>`;t.hidden=false;
+  t.querySelector("button").onclick=()=>t.hidden=true;if(seg)TOAST_T=setTimeout(()=>t.hidden=true,seg*1000)}
+function edConfere(r,ev,mun){const o=estadoMun(ev,mun);if(!o)return false;
   return r.mud.every(x=>CRITS[x.c].tipo==="pct"?String(pctNum(o.rec[x.c]&&o.rec[x.c].val))===String(+x.v):o.rec[x.c]&&o.lv[x.c]===x.v)&&(!r.giMud||(o.gInf||"")===r.giN)}
 async function enviarEditor(){
   const r=resumoEditor();if(!ED.mun)return;
   const base=/^https?:/.test(FM["__endereco__"]||"")?FM["__endereco__"]:"";
-  if(!base||!FM["Município"]||!FM["Data do evento"]){ED.msg=["err","O painel ainda não leu os códigos do formulário na planilha. Clique em Atualizar e tente de novo."];resumoEditor();return}
-  if(r.giMud&&!FM[T_GRAU]){ED.msg=["err","O formulário ainda não tem a pergunta do grau informado. Rode a função atualizarFormularios no Apps Script."];resumoEditor();return}
+  if(!base||!FM["Município"]||!FM["Data do evento"]){aviso("err","O painel ainda não leu os códigos do formulário na planilha. Clique em Atualizar e tente de novo.");return}
+  if(r.giMud&&!FM[T_GRAU]){aviso("err","O formulário ainda não tem a pergunta do grau informado. Rode a função atualizarFormularios no Apps Script.");return}
   const pre=base+(base.includes("?")?"&":"?")+edParams(r,true).toString();
   const btn=document.getElementById("edEnv");btn.disabled=true;btn.textContent="Enviando…";
   try{await fetch(base.replace(/\/viewform.*$/,"/formResponse"),{method:"POST",mode:"no-cors",body:edParams(r,false)})}
-  catch(e){ED.msg=["err",`Esta página não consegue enviar direto ao Google (acontece fora do GitHub). <a href="${esc(pre)}" target="_blank" rel="noopener">Abrir o formulário já preenchido ›</a>`];btn.textContent="Enviar";resumoEditor();return}
+  catch(e){btn.disabled=false;btn.textContent="Enviar";
+    aviso("err",`Esta página não consegue enviar direto ao Google. Isso acontece aqui no Claude; no endereço do GitHub o envio funciona. <a href="${esc(pre)}" target="_blank" rel="noopener">Abrir o formulário já preenchido ›</a>`);return}
   const mun=ED.mun,ev=ED.ev;
-  ED.msg=["","Enviado. Conferindo na planilha…"];btn.textContent="Enviado";resumoEditor();
-  let t=0;for(const s of [6,15,30,50]){await new Promise(ok=>setTimeout(ok,(s-t)*1000));t=s;
+  // volta ao Painel, no dia e no município enviados
+  ED=null;EV=ev;SEL=mun;DRILL=null;showTab("painel");render();
+  document.getElementById("evTitle").scrollIntoView({behavior:"smooth",block:"start"});
+  aviso("",`Enviado: ${esc(mun)}, dia ${esc(ev)}. Conferindo na planilha…`);
+  let t=0;for(const sg of [5,12,25,45,70]){await new Promise(ok=>setTimeout(ok,(sg-t)*1000));t=sg;
     try{await lerPlanilha(true)}catch(e){}
-    if(ED&&ED.mun===mun&&ED.ev===ev&&edConfere(r)){edCarregar();ED.msg=["ok","✓ Registro atualizado na planilha e no painel."];desenharCrits();document.getElementById("edDet").value=ED.detAntes;btn.textContent="Enviar";return}}
-  if(ED&&ED.mun===mun){ED.msg=["err",`O envio não apareceu na planilha em 1 minuto. Confira em instantes; se não aparecer, <a href="${esc(pre)}" target="_blank" rel="noopener">abra o formulário já preenchido</a>.`];btn.textContent="Enviar";resumoEditor()}
+    if(edConfere(r,ev,mun)){if(EV!==ev){EV=ev;SEL=mun;render()}aviso("ok",`✓ ${esc(mun)} atualizado no painel (dia ${esc(ev)}).`,8);return}}
+  aviso("err",`O envio de ${esc(mun)} não apareceu na planilha em pouco mais de 1 minuto. Confira em instantes; se não aparecer, <a href="${esc(pre)}" target="_blank" rel="noopener">abra o formulário já preenchido</a>.`);
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(b){e.preventDefault();abrirEditor(b.dataset.edit)}});
 document.getElementById("btnNovoReg").onclick=()=>abrirEditor(SEL&&!DATA.some(o=>o.mun===SEL)?SEL:"",EV);
